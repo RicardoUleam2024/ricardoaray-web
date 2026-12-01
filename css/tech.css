@@ -1,77 +1,55 @@
-/* Capa tecnológica (dic. 2026): red de nodos en el hero, mono para datos,
-   iconos de línea, tarjetas con borde luminoso y sección de investigación. */
-:root{--font-family-mono:"JetBrains Mono","SF Mono","Cascadia Code",monospace;--glow:194,105,42;--navy-glow:91,140,220}
+/* Capa visual (dic. 2026), alineada con el sistema de intcalex.com (skill estilo-intcalex):
+   red de puntos animada en la portada, todo redondo (píldoras, discos, radio grande único),
+   sin etiquetas monoespaciadas en mayúsculas, sin cuadrícula ni brillos radiales,
+   sin bordes de 1 px por todas partes, secciones de lectura en claro y una sola animación en bucle. */
+:root{--font-family-sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);--r-box:28px;--deep:#0B1F33;--deep-2:#12304A;--copper:#C2692A;--copper-soft:#F3DCCB}
+body{font-family:var(--font-family-sans)}
+p,li{font-size:1.0625rem}
 
-/* HERO */
-.hero{background:
-  radial-gradient(900px 520px at 78% 38%,rgba(var(--navy-glow),.20),transparent 60%),
-  radial-gradient(700px 420px at 8% 100%,rgba(var(--glow),.10),transparent 60%),
-  #0B1730 !important}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 60% 45%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 75% 70% at 60% 45%,#000 30%,transparent 80%)}
-#hero-net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.75}
+/* Portada */
+.hero{background:var(--deep) !important}
+#hero-net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hero-bg-name{opacity:.035 !important}
-.hero-eyebrow{font-family:var(--font-family-mono) !important;letter-spacing:.14em}
-.hero-eyebrow::before{content:"> ";color:rgba(255,255,255,.35)}
-.hero-stat strong{font-family:var(--font-family-mono);font-weight:700;letter-spacing:-.02em}
-.hero-stat span{font-family:var(--font-family-mono);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem !important}
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-.hero-photo-wrap::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:calc(380px + 16px);height:calc(470px + 16px);transform:translate(-50%,-50%);
-  border-radius:208px 208px 128px 128px;padding:2px;
-  background:conic-gradient(from var(--ang),rgba(var(--glow),0) 0deg,rgba(var(--glow),.95) 70deg,rgba(var(--navy-glow),.7) 140deg,rgba(var(--glow),0) 220deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-  animation:ring-spin 9s linear infinite}
-.hero-photo-wrap::after{content:"";position:absolute;z-index:0;width:72%;height:40%;bottom:-6%;left:14%;border-radius:50%;background:rgba(var(--navy-glow),.35);filter:blur(48px)}
-.hero-photo-wrap{position:relative}
-.hero-photo{position:relative;z-index:1}
-@keyframes ring-spin{to{--ang:360deg}}
-@media (max-width:900px){.hero-photo-wrap::before{width:calc(260px + 14px);height:calc(330px + 14px);border-radius:140px 140px 86px 86px}}
+.hero-eyebrow{text-transform:none !important;letter-spacing:0 !important;font-size:1rem !important;font-weight:600 !important}
+.hero-stat span{font-size:.85rem !important}
+.hero-photo{box-shadow:0 28px 60px -24px rgba(0,0,0,.55) !important}
 
-/* Encabezados de sección */
-.section-eyebrow{font-family:var(--font-family-mono) !important;letter-spacing:.14em}
-.section-eyebrow::before{content:"// ";opacity:.55}
+/* Encabezados de sección: en letra normal, sin mayúsculas espaciadas */
+.section-eyebrow{text-transform:none !important;letter-spacing:0 !important;font-size:1rem !important;color:var(--copper) !important}
 
-/* Tarjetas de servicios */
-.service-card{position:relative;overflow:hidden;border:1px solid rgba(27,58,107,.10) !important;
-  background:linear-gradient(180deg,#fff,#FBFBFA) !important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease !important}
-.service-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
-  background:linear-gradient(90deg,transparent,rgb(var(--glow)),transparent);transform:scaleX(0);transition:transform .35s ease}
-.service-card:hover{transform:translateY(-4px);border-color:rgba(var(--glow),.35) !important;box-shadow:0 18px 40px -18px rgba(15,37,70,.35) !important}
-.service-card:hover::before{transform:scaleX(1)}
-.service-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:0 !important;margin-bottom:1rem;
-  background:linear-gradient(145deg,#12284D,#0B1730);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px -6px rgba(11,23,48,.6)}
-.service-icon svg{width:24px;height:24px;stroke:#F0B58A;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Servicios */
+.service-card{border:0 !important;border-radius:var(--r-box) !important;background:#fff !important;
+  box-shadow:0 1px 2px rgba(11,31,51,.06),0 14px 34px -22px rgba(11,31,51,.35) !important;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease) !important}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(11,31,51,.06),0 24px 44px -22px rgba(11,31,51,.45) !important}
+.service-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:0 !important;margin-bottom:1.1rem;
+  background:var(--deep-2);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 6px rgba(0,0,0,.25),0 8px 18px -8px rgba(11,31,51,.7)}
+.service-icon svg{width:24px;height:24px;stroke:#F1C3A0;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.service-card summary{border-radius:999px}
 
-/* Investigación */
-#investigacion{background:#0B1730;color:#fff;position:relative;overflow:hidden}
-#investigacion::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
-#investigacion .container{position:relative}
-#investigacion .section-title{color:#fff !important;-webkit-text-fill-color:#fff}
-#investigacion .section-title-wrapper{margin-bottom:1.25rem}
-#investigacion .section-eyebrow{color:#F0B58A}
-.inv-lead{max-width:720px;margin:0 auto 2.5rem;text-align:center;color:rgba(255,255,255,.7);line-height:1.7}
-.inv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
-.inv-card{display:flex;flex-direction:column;gap:.7rem;padding:1.5rem;border-radius:16px;text-decoration:none;color:inherit;
-  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .25s,transform .25s,background .25s}
-.inv-card:hover{border-color:rgba(var(--glow),.6);transform:translateY(-3px);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
-.inv-tags{display:flex;gap:.45rem;flex-wrap:wrap}
-.inv-tag{font:600 .68rem/1 var(--font-family-mono);letter-spacing:.06em;text-transform:uppercase;padding:.38rem .6rem;border-radius:6px;
-  background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.08)}
-.inv-tag.q1{background:rgba(var(--glow),.16);color:#F7C9A4;border-color:rgba(var(--glow),.4)}
-.inv-card h3{font-size:1.02rem;line-height:1.45;color:#fff;margin:0;font-weight:600}
-.inv-meta{font:.78rem/1.5 var(--font-family-mono);color:rgba(255,255,255,.55);margin-top:auto}
-.inv-meta b{color:rgba(255,255,255,.85);font-weight:600}
-.inv-more{text-align:center;margin-top:2rem}
-.inv-more a{font:600 .85rem var(--font-family-mono);color:#F0B58A;text-decoration:none;border-bottom:1px solid rgba(var(--glow),.5);padding-bottom:2px}
+/* Investigación: sección de lectura en claro */
+#investigacion{background:#EEF3F5}
+.inv-lead{max-width:720px;margin:0 auto 2.25rem;text-align:center;color:#4B5D66;line-height:1.7}
+.inv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-content:start}
+.inv-card{display:flex;flex-direction:column;gap:.85rem;padding:1.9rem;border-radius:var(--r-box);text-decoration:none;color:inherit;background:#fff;
+  box-shadow:0 1px 2px rgba(11,31,51,.06),0 14px 34px -22px rgba(11,31,51,.35);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.inv-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(11,31,51,.06),0 24px 44px -22px rgba(11,31,51,.45)}
+.inv-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.inv-tag{font-size:.85rem;font-weight:600;padding:.35rem .85rem;border-radius:999px;background:#E3ECF1;color:#12304A}
+.inv-tag.q1{background:var(--deep-2);color:#fff}
+.inv-card h3{font-size:1.1rem;line-height:1.45;color:#0B1F33;margin:0;font-weight:600}
+.inv-meta{font-size:.95rem;line-height:1.55;color:#4B5D66;margin-top:auto}
+.inv-meta b{color:#0B1F33;font-weight:600}
+.inv-more{text-align:center;margin-top:2.25rem}
+.inv-more a{display:inline-block;font-weight:600;color:#fff;background:var(--deep-2);text-decoration:none;padding:.8rem 1.6rem;border-radius:999px;min-height:44px;
+  transition:transform .3s var(--ease)}
+.inv-more a:hover{transform:translateY(-2px)}
 @media (max-width:760px){.inv-grid{grid-template-columns:1fr}}
 
-/* Iconos del pie y de contacto */
+/* Iconos de línea en contacto y pie */
 .footer-links a svg,.contact-links a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
-.contact-links a svg{margin-right:.35rem}
+.contact-links a svg{margin-right:.4rem}
 
-@media (prefers-reduced-motion:reduce){.hero-photo-wrap::before{animation:none}#hero-net{display:none}}
+@media (prefers-reduced-motion:reduce){.service-card,.inv-card,.inv-more a{transition:none !important}}
+#investigacion .section-title-wrapper{margin-bottom:1.5rem !important}
