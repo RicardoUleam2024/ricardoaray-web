@@ -167,7 +167,7 @@ function aviso(t){toast.textContent=t;toast.classList.add('on');clearTimeout(avi
 let ultimo=null;
 function abrir(n,btn){
   const it=D.find(x=>x[0]===n);
-  const ft=document.getElementById('ft');const cd=document.querySelector('.card');cd.classList.remove('lado');const ajusta=()=>{if(ft.naturalWidth)cd.classList.toggle('lado',ft.naturalWidth/ft.naturalHeight<1.25)};if(it[4]){ft.hidden=false;ft.onerror=()=>{ft.hidden=true;cd.classList.remove('lado')};ft.onload=ajusta;ft.src='fotos/'+it[4]+'.jpg';if(ft.complete)ajusta()}else{ft.hidden=true;ft.removeAttribute('src')}
+  const ft=document.getElementById('ft');const cd=document.querySelector('.card');cd.classList.remove('lado');const ajusta=()=>{if(ft.naturalWidth)cd.classList.toggle('lado',ft.naturalWidth/ft.naturalHeight<1.25)};if(it[4]){ft.hidden=false;ft.onerror=()=>{ft.hidden=true;cd.classList.remove('lado')};ft.onload=ajusta;ft.src='fotos/'+it[4]+'.jpg?v=3';if(ft.complete)ajusta()}else{ft.hidden=true;ft.removeAttribute('src')}
   document.getElementById('dd').textContent=n;
   document.getElementById('tp').textContent=it[1];
   document.getElementById('tt').textContent=it[2];
