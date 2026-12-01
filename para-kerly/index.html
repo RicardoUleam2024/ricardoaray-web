@@ -119,24 +119,24 @@ const D=[
 [1,'Para ti','Dando gracias','Empiezo diciembre dando gracias a Dios por ti y por lo que hemos crecido juntos estos dos años.','7293'],
 [2,'Vale','Vale por un desayuno en la cama','Tú solo despiertas. Yo cocino, yo llevo la bandeja y yo lavo los platos.','cafe'],
 [3,'Para ti','Lo que veo','Si hoy tienes un día pesado, acuérdate de que yo veo todo lo que haces y lo valoro, aunque no siempre te lo diga.','boutique'],
-[4,'Vale','Tu sueño, en papel','Vale por una conversación para escribir juntos una meta tuya para 2027 y el primer paso para lograrla. Tú eliges cuándo; yo me anoto como tu ayudante.'],
+[4,'Vale','Tu sueño, en papel','Vale por una conversación para escribir juntos una meta tuya para 2027 y el primer paso para lograrla. Tú eliges cuándo; yo me anoto como tu ayudante.','k04'],
 [5,'Vale','Vale por una carcajada','El día que lo canjees, me toca hacerte reír un rato. Válido sobre todo en días grises.','noche'],
-[6,'Para ti','Te estoy escuchando','Cuando llegue la noche, celular guardado: cuéntame cómo te fue, con todos los detalles. No te interrumpo.'],
+[6,'Para ti','Te estoy escuchando','Cuando llegue la noche, celular guardado: cuéntame cómo te fue, con todos los detalles. No te interrumpo.','k06'],
 [7,'Recuerdo','Aquel día','Mira esta foto. Ese día dijimos que sí delante de todos. Me gusta acordarme de cómo estábamos.','7299'],
-[8,'Canción','Nuestra canción','Pon la canción de nuestra boda. Si estoy cerca, ven a buscarme, que esta la bailamos.'],
+[8,'Canción','Nuestra canción','Pon la canción de nuestra boda. Si estoy cerca, ven a buscarme, que esta la bailamos.','k08'],
 [9,'Para ti','Brindo por ti','Quiero celebrar cada logro tuyo, grande o pequeño. Hoy cuéntame uno de este año del que estés orgullosa, y lo celebramos con algo rico.','7263'],
 [10,'Vale','Vale por una salida','Un atardecer frente al mar y luego algo rico, solo tú y yo. Tú eliges el día que mejor nos venga.','resto'],
-[11,'Vale','Vale por un masaje','Veinte minutos, sin reloj de por medio, cuando tú me lo pidas.'],
-[12,'Para ti','Para guardar','Esta es para el día que discutamos: antes de seguir peleando, nos acordamos de todo lo que nos une y después hablamos con calma.'],
-[13,'Pregunta','Para el año que viene','Escríbeme tres cosas que quieras que hagamos juntos el próximo año. Las guardo y las vamos cumpliendo.'],
+[11,'Vale','Vale por un masaje','Veinte minutos, sin reloj de por medio, cuando tú me lo pidas.','k11'],
+[12,'Para ti','Para guardar','Esta es para el día que discutamos: antes de seguir peleando, nos acordamos de todo lo que nos une y después hablamos con calma.','k12'],
+[13,'Pregunta','Para el año que viene','Escríbeme tres cosas que quieras que hagamos juntos el próximo año. Las guardo y las vamos cumpliendo.','k13'],
 [14,'Plan','Nuestro hogar en sus manos','Antes de dormir, oremos juntos por nuestra casa y por todo lo que viene. Que Dios siga siendo quien nos guía.','7312'],
 [15,'Vale','Vale por tu comida favorita','Tú dices qué y dónde. Yo invito.','7311'],
-[16,'Para ti','Los detalles pequeños','Hoy me toca fijarme en lo pequeño: dime algo sencillo que te guste y lo apunto.'],
-[17,'Vale','Vale por una tarde libre','Una tarde entera para ti, sin tareas ni pendientes. Yo me encargo de todo lo de la casa.'],
+[16,'Para ti','Los detalles pequeños','Hoy me toca fijarme en lo pequeño: dime algo sencillo que te guste y lo apunto.','k16'],
+[17,'Vale','Vale por una tarde libre','Una tarde entera para ti, sin tareas ni pendientes. Yo me encargo de todo lo de la casa.','k17'],
 [18,'Para ti','Mi amiga','Además de mi esposa, eres mi amiga: con quien converso, me río y hago planes.','7295'],
-[19,'Vale','Vale por cine en casa','Película que eliges tú, cobija, canguil y nada de celulares. Tú dices qué noche.'],
-[20,'Sueño','Un viaje contigo','Hay un lugar al que quiero ir contigo. Pregúntame cuál cuando quieras, y tú me dices el tuyo.'],
-[21,'Vale','Vale por un «tienes razón»','Úsalo en la próxima discusión que quieras. Sin peros ni letras pequeñas.'],
+[19,'Vale','Vale por cine en casa','Película que eliges tú, cobija, canguil y nada de celulares. Tú dices qué noche.','k19'],
+[20,'Sueño','Un viaje contigo','Hay un lugar al que quiero ir contigo. Pregúntame cuál cuando quieras, y tú me dices el tuyo.','k20'],
+[21,'Vale','Vale por un «tienes razón»','Úsalo en la próxima discusión que quieras. Sin peros ni letras pequeñas.','k21'],
 [22,'Vale','Vale por un abrazo largo','Uno de esos que no se terminan rápido. Canjeable a cualquier hora del día.','sushi'],
 [23,'Carta','Dos años después','Ya van dos años de casados. Gracias por tu paciencia, por acompañarme en lo bueno y en lo difícil, y por todo lo que hemos construido. Mañana es el último día.','7298'],
 [24,'El gran día','Te elegiría otra vez','Hace dos años te prometí amarte, honrarte y respetarte todos los días. Hoy lo renuevo: te volvería a elegir, y quiero seguir construyendo contigo un hogar con Dios en el centro.<br><br>Ahora busca debajo del árbol, que ahí te espera algo más.','7348']
@@ -168,7 +168,7 @@ function aviso(t){toast.textContent=t;toast.classList.add('on');clearTimeout(avi
 let ultimo=null;
 function abrir(n,btn){
   const it=D.find(x=>x[0]===n);
-  const ft=document.getElementById('ft');const cd=document.querySelector('.card');cd.classList.remove('lado');const ajusta=()=>{if(ft.naturalWidth)cd.classList.toggle('lado',ft.naturalWidth/ft.naturalHeight<1.25)};if(it[4]){ft.hidden=false;ft.onerror=()=>{ft.hidden=true;cd.classList.remove('lado')};ft.onload=ajusta;ft.src='fotos/'+it[4]+'.jpg?v=3';if(ft.complete)ajusta()}else{ft.hidden=true;ft.removeAttribute('src')}
+  const ft=document.getElementById('ft');const cd=document.querySelector('.card');cd.classList.remove('lado');const ajusta=()=>{if(ft.naturalWidth)cd.classList.toggle('lado',ft.naturalWidth/ft.naturalHeight<1.25)};if(it[4]){ft.hidden=false;ft.onerror=()=>{ft.hidden=true;cd.classList.remove('lado')};ft.onload=ajusta;ft.src='fotos/'+it[4]+'.jpg?v=4';if(ft.complete)ajusta()}else{ft.hidden=true;ft.removeAttribute('src')}
   document.getElementById('dd').textContent=n;
   document.getElementById('tp').textContent=it[1];
   document.getElementById('tt').textContent=it[2];
@@ -187,7 +187,7 @@ veil.addEventListener('click',e=>{if(e.target===veil)cerrar()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&veil.classList.contains('on'))cerrar()});
 window.addEventListener('hashchange',pintar);
 pintar();
-window.addEventListener('load',()=>{const lst=D.filter(x=>x[4]).map(x=>'fotos/'+x[4]+'.jpg?v=3');let i=0;const sig=()=>{if(i>=lst.length)return;const im=new Image();im.decoding='async';im.onload=im.onerror=sig;im.src=lst[i++]};sig();sig();});
+window.addEventListener('load',()=>{const lst=D.filter(x=>x[4]).map(x=>'fotos/'+x[4]+'.jpg?v=4');let i=0;const sig=()=>{if(i>=lst.length)return;const im=new Image();im.decoding='async';im.onload=im.onerror=sig;im.src=lst[i++]};sig();sig();});
 }
 </script>
 </body>
