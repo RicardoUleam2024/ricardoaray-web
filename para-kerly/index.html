@@ -82,7 +82,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:28px}
  .card h2{font-size:25px}
  .card .ver{font-size:19px}
  .card p{font-size:16px}
- .card{padding-bottom:22px}
+ .card{padding-bottom:22px;max-height:94vh}
 }
 .foto[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -128,7 +128,7 @@ const D=[
 [10,'Vale','Vale por una salida','Un atardecer frente al mar y luego algo rico, solo tú y yo. Tú eliges el día que mejor nos venga.','resto'],
 [11,'Vale','Vale por un masaje','Veinte minutos, sin reloj de por medio, cuando tú me lo pidas.','k11'],
 [12,'Para ti','Para guardar','Esta es para el día que discutamos: antes de seguir peleando, nos acordamos de todo lo que nos une y después hablamos con calma.','k12'],
-[13,'Pregunta','Para el año que viene','Escríbeme tres cosas que quieras que hagamos juntos el próximo año. Las guardo y las vamos cumpliendo.','k13'],
+[13,'Pregunta','Para el año que viene','Escríbeme tres cosas que quieras que hagamos juntos el próximo año. Las guardo y las vamos cumpliendo.','7348'],
 [14,'Plan','Nuestro hogar en sus manos','Antes de dormir, oremos juntos por nuestra casa y por todo lo que viene. Que Dios siga siendo quien nos guía.','7312'],
 [15,'Vale','Vale por tu comida favorita','Tú dices qué y dónde. Yo invito.','7311'],
 [16,'Para ti','Los detalles pequeños','Hoy me toca fijarme en lo pequeño: dime algo sencillo que te guste y lo apunto.','k16'],
@@ -139,7 +139,7 @@ const D=[
 [21,'Vale','Vale por un «tienes razón»','Úsalo en la próxima discusión que quieras. Sin peros ni letras pequeñas.','k21'],
 [22,'Vale','Vale por un abrazo largo','Uno de esos que no se terminan rápido. Canjeable a cualquier hora del día.','sushi'],
 [23,'Carta','Dos años después','Ya van dos años de casados. Gracias por tu paciencia, por acompañarme en lo bueno y en lo difícil, y por todo lo que hemos construido. Mañana es el último día.','7298'],
-[24,'El gran día','Te elegiría otra vez','Hace dos años te prometí amarte, honrarte y respetarte todos los días. Hoy lo renuevo: te volvería a elegir, y quiero seguir construyendo contigo un hogar con Dios en el centro.<br><br>Ahora busca debajo del árbol, que ahí te espera algo más.','7348']
+[24,'Nochebuena','Nos ha nacido un Salvador','«Que os ha nacido hoy, en la ciudad de David, un Salvador, que es Cristo el Señor.» (Lucas 2:11)<br><br>Esta noche celebramos lo más importante: que Jesús vino a estar con nosotros.<br><br>Hace dos años te prometí amarte, honrarte y respetarte, y hoy lo renuevo: te volvería a elegir. ¡Feliz Navidad, mi amor!<br><br>Ahora busca debajo del árbol, que ahí te espera algo más.','k13']
 ];
 const ORD=[7,15,1,22,10,24,4,13,20,9,2,18,11,5,16,3,21,6,14,12,19,8,23,17];
 const SIZE={24:'big b24',1:'wide',13:'tall',9:'wide',18:'tall',5:'wide'};
@@ -157,7 +157,7 @@ function pintar(){
     const c=COL[(i*3+n)%4],ok=abierto(n),visto=vistos.includes(n)&&!preview();
     const es=(h.y===2026&&h.m===11&&h.d===n);
     const cls=['box',SIZE[n]||'',ok?'':'locked',visto?'open':'',es?'today':''].join(' ');
-    const extra=n===24?lazo+'<span class="tag">El gran día</span>':(ok?'':'<span class="lk">cerrada</span>');
+    const extra=n===24?lazo+'<span class="tag">Nochebuena</span>':(ok?'':'<span class="lk">cerrada</span>');
     return `<button class="${cls}" data-n="${n}" style="--c:${c[0]};--nc:${c[1]}" aria-label="Día ${n}${ok?'':', aún cerrada'}"><span class="n">${n}</span>${extra}</button>`;
   }).join('');
   const nv=vistos.length;
