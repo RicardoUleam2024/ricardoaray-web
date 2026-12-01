@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nuestro adviento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, íntimo, elegante; una carta de amor, no una tienda.
+   IDEA: una caja de regalo grande con 24 cajitas de papel, cada una atada con su cinta.
+   PICTURE: la cuadrícula de cajitas es el dibujo: tapas con cinta dorada, la del 24 doble y con lazo.
+   COLOUR and TYPE: ciruela profundo de fondo, rosa empolvado y marfil en las cajas, oro como acento; Cormorant Garamond para títulos y números, Figtree para el texto.
+   LAYOUT: título breve arriba, cuadrícula debajo (6 columnas en pantalla, 4 en teléfono), tarjeta que se abre encima. */
+:root{color-scheme:light dark;
+--bg:light-dark(#3d1631,#240c1d);--bg2:light-dark(#57203f,#3a1430);
+--ink:#fbeff1;--soft:#e9c7d0;--gold:#e0b768;--gold2:#b98a3a;
+--rose:#f2c4ce;--ivory:#fbf3ea;--plum:#7a2a54;--card:light-dark(#fffaf4,#fbf1ea);--cardink:#3a1530}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 50% -10%,var(--bg2),var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,230,200,.16) 1px,transparent 1.5px);background-size:22px 22px}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,14px) 56px}
+header{text-align:center;margin-bottom:clamp(22px,4vw,40px)}
+.pre{font-size:14px;color:var(--gold);letter-spacing:.02em;margin:0 0 4px}
+h1{font:700 clamp(40px,8vw,72px)/1.02 "Cormorant Garamond",serif;margin:0;text-wrap:balance}
+.sub{max-width:34em;margin:12px auto 0;color:var(--soft);font-size:17px;text-wrap:balance}
+.firma{font:italic 500 22px "Cormorant Garamond",serif;color:var(--gold);margin-top:6px}
+.prev{max-width:720px;margin:0 auto 24px;padding:12px 16px;border:1px dashed var(--gold);border-radius:12px;font-size:14px;color:var(--soft);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(86px,13vw,132px);grid-auto-flow:dense;gap:clamp(8px,1.4vw,14px)}
+.box{position:relative;border:0;border-radius:10px;cursor:pointer;font:inherit;padding:0;overflow:hidden;
+background:var(--c);box-shadow:0 10px 22px -10px rgba(0,0,0,.6),inset 0 -6px 0 rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s ease,filter .25s}
+.box::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 5px);width:10px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2));opacity:.9}
+.box::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 5px);height:10px;background:linear-gradient(180deg,var(--gold2),var(--gold),var(--gold2));opacity:.9}
+.box .n{position:absolute;z-index:2;left:10px;top:6px;font:700 clamp(26px,4vw,40px)/1 "Cormorant Garamond",serif;color:var(--nc)}
+.box .lk{position:absolute;z-index:2;right:8px;bottom:6px;font-size:12px;color:var(--nc);opacity:.75}
+.box:hover:not(.locked),.box:focus-visible{transform:translateY(-3px) rotate(-.6deg)}
+.box:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.box.locked{filter:saturate(.75) brightness(.88);cursor:default}
+.box.open{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px),var(--bg2);box-shadow:inset 0 4px 14px rgba(0,0,0,.45)}
+.box.open::before,.box.open::after{opacity:.25}
+.box.open .n{color:var(--gold)}
+.box.today:not(.open){animation:latido 2.4s ease-in-out infinite}
+@keyframes latido{50%{box-shadow:0 0 0 4px rgba(224,183,104,.55),0 10px 22px -10px rgba(0,0,0,.6)}}
+.big{grid-column:span 2;grid-row:span 2}
+.wide{grid-column:span 2}.tall{grid-row:span 2}
+.b24{background:linear-gradient(140deg,#f3d58f,#c9973f 60%,#a87a2c);--nc:#fffaf0}
+.b24 .n{font-size:clamp(54px,9vw,92px);left:14px;top:8px}
+.b24 .tag{position:absolute;z-index:2;left:16px;bottom:12px;font-size:13px;font-weight:700;color:#fffaf0}
+.b24::before,.b24::after{background:#fffaf0;opacity:.95}
+.lazo{position:absolute;z-index:3;left:50%;top:50%;width:64px;height:40px;transform:translate(-50%,-50%)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--card);color:var(--cardink);padding:12px 18px;border-radius:999px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.veil{position:fixed;inset:0;background:rgba(20,5,15,.62);display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:10}
+.veil.on{opacity:1;pointer-events:auto}
+.card{position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--card);color:var(--cardink);border-radius:18px;padding:34px clamp(22px,5vw,40px) 28px;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.veil.on .card{transform:none}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid #e6cfa3;border-radius:12px;pointer-events:none}
+.foto{position:relative;z-index:1;display:block;width:calc(100% + 2*clamp(22px,5vw,40px));margin:-34px calc(-1*clamp(22px,5vw,40px)) 18px;max-height:46vh;object-fit:cover;border-radius:18px 18px 0 0}
+.card .dia{font:700 64px/1 "Cormorant Garamond",serif;color:var(--plum);margin:0}
+.card .tipo{display:inline-block;margin:8px 0 14px;padding:4px 12px;border-radius:999px;background:#f6e3e8;color:#7a2a54;font-size:13px;font-weight:700}
+.card h2{font:700 30px/1.1 "Cormorant Garamond",serif;margin:0 0 10px;text-wrap:balance}
+.card p{margin:0 0 12px;font-size:17px}
+.card .fir{font:italic 500 22px "Cormorant Garamond",serif;color:var(--gold2);margin-top:16px}
+.cerrar{position:absolute;z-index:2;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#f6e3e8;color:#7a2a54;font-size:22px;cursor:pointer}
+.cerrar:focus-visible{outline:3px solid var(--gold2)}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:28px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(72px,21vw,110px)}.box .lk{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="pre">Diciembre ha llegado</p>
+    <h1>Para ti, Kerly</h1>
+    <p class="sub">Veinticuatro cajitas, una cada mañana, con pequeños detalles para este diciembre.</p>
+    <p class="firma">Ricardo</p>
+  </header>
+  <div id="prev" class="prev" hidden>Vista previa: aquí todas las cajitas se abren. Ella las verá cerradas y podrá abrir solo la del día (hora de Ecuador). </div>
+  <div class="grid" id="grid"></div>
+  <footer id="pie"></footer>
+</div>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="tt">
+  <div class="card">
+    <button class="cerrar" id="x" aria-label="Cerrar">×</button>
+    <img class="foto" id="ft" alt="" hidden>
+    <p class="dia" id="dd"></p>
+    <span class="tipo" id="tp"></span>
+    <h2 id="tt"></h2>
+    <div id="tx"></div>
+    <p class="fir">Te amo. Ricardo</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const FIRMA='Ricardo';
+const D=[
+[1,'Para ti','Dando gracias','Empiezo diciembre dando gracias a Dios por ti y por lo que hemos crecido juntos estos dos años.','7293'],
+[2,'Vale','Vale por un desayuno en la cama','Tú solo despiertas. Yo cocino, yo llevo la bandeja y yo lavo los platos.'],
+[3,'Para ti','Lo que veo','Si hoy tienes un día pesado, acuérdate de que yo veo todo lo que haces y lo valoro, aunque no siempre te lo diga.','5C45'],
+[4,'Plan','Tu sueño, en papel','Esta noche escribimos juntos una meta tuya para 2027 y el primer paso para lograrla. Yo me anoto como tu ayudante.'],
+[5,'Vale','Vale por una carcajada','El día que lo canjees, me toca hacerte reír un rato. Válido sobre todo en días grises.'],
+[6,'Para ti','Te estoy escuchando','Hoy en la noche, celular guardado: cuéntame cómo te fue, con todos los detalles. No te interrumpo.'],
+[7,'Recuerdo','Aquel día','Mira esta foto. Ese día dijimos que sí delante de todos. Me gusta acordarme de cómo estábamos.','7299'],
+[8,'Canción','Nuestra canción','Pon la canción de nuestra boda. Si estoy cerca, ven a buscarme, que esta la bailamos.'],
+[9,'Para ti','Brindo por ti','Quiero celebrar cada logro tuyo, grande o pequeño. Hoy cuéntame uno de este año del que estés orgullosa, y lo celebramos con algo rico.','7263'],
+[10,'Plan','Hoy salimos','Atardecer frente al mar y luego algo rico, solo tú y yo. Ponte cómoda, que paso por ti.'],
+[11,'Vale','Vale por un masaje','Veinte minutos, sin reloj de por medio, cuando tú me lo pidas.'],
+[12,'Para ti','Para guardar','Esta es para el día que discutamos: antes de seguir peleando, nos acordamos de todo lo que nos une y después hablamos con calma.'],
+[13,'Pregunta','Para el año que viene','Escríbeme tres cosas que quieras que hagamos juntos el próximo año. Las guardo y las vamos cumpliendo.'],
+[14,'Plan','Nuestro hogar en sus manos','Esta noche, antes de dormir, oramos juntos por nuestra casa y por todo lo que viene. Que Dios siga siendo quien nos guía.','7312'],
+[15,'Vale','Vale por tu comida favorita','Tú dices qué y dónde. Yo invito.','7311'],
+[16,'Para ti','Los detalles pequeños','Hoy me toca fijarme en lo pequeño: dime algo sencillo que te guste y lo apunto.'],
+[17,'Vale','Vale por una tarde libre','Una tarde entera para ti, sin tareas ni pendientes. Yo me encargo de todo lo de la casa.'],
+[18,'Para ti','Mi amiga','Además de mi esposa, eres mi amiga: con quien converso, me río y hago planes.','7295'],
+[19,'Plan','Cine en casa','Esta noche: película que eliges tú, cobija, canguil y nada de celulares.'],
+[20,'Sueño','Un viaje contigo','Hay un lugar al que quiero ir contigo. Esta noche te digo cuál, y tú me dices el tuyo.'],
+[21,'Vale','Vale por un «tienes razón»','Úsalo en la próxima discusión que quieras. Sin peros ni letras pequeñas.'],
+[22,'Vale','Vale por un abrazo largo','Uno de esos que no se terminan rápido. Canjeable a cualquier hora del día.'],
+[23,'Carta','Dos años después','Ya van dos años de casados. Gracias por tu paciencia, por acompañarme en lo bueno y en lo difícil, y por todo lo que hemos construido. Mañana es el último día.','7298'],
+[24,'El gran día','Te elegiría otra vez','Hace dos años te prometí amarte, honrarte y respetarte todos los días. Hoy lo renuevo: te volvería a elegir, y quiero seguir construyendo contigo un hogar con Dios en el centro.<br><br>Ahora busca debajo del árbol, que ahí te espera algo más.','7348']
+];
+const ORD=[7,15,1,22,10,24,4,13,20,9,2,18,11,5,16,3,21,6,14,12,19,8,23,17];
+const SIZE={24:'big b24',1:'wide',13:'tall',9:'wide',18:'tall',5:'wide'};
+const COL=[['var(--ivory)','#8a2b52'],['var(--rose)','#6b1f45'],['#c94a6b','#fff4f6'],['#8f2f5c','#fbe6ec']];
+const preview=()=>location.hash==='#vista-previa';
+const hoy=()=>{const t=new Date(Date.now()-5*3600e3);return{y:t.getUTCFullYear(),m:t.getUTCMonth(),d:t.getUTCDate()}};
+const abierto=n=>{if(preview())return true;const h=hoy();if(h.y>2026)return true;if(h.y<2026||h.m<11)return false;return h.d>=n};
+const faltan=n=>{const h=hoy();if(h.y===2026&&h.m===11)return n-h.d;const ini=Date.UTC(2026,11,n),ah=Date.UTC(h.y,h.m,h.d);return Math.round((ini-ah)/864e5)};
+let vistos=[];try{vistos=JSON.parse(localStorage.getItem('adv-vistos')||'[]')}catch(e){}
+const g=document.getElementById('grid'),veil=document.getElementById('veil'),toast=document.getElementById('toast');
+const lazo='<svg class="lazo" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C22 4 6 4 8 16s18 6 24 4c6 2 22 8 24-4S42 4 32 20z" fill="#fffaf0" stroke="#d8b06a" stroke-width="1.5"/><path d="M30 21l-8 17 6-3 4 5 0-19zM34 21l8 17-6-3-4 5 0-19z" fill="#fffaf0" stroke="#d8b06a" stroke-width="1.2"/><circle cx="32" cy="20" r="5" fill="#f5dfae" stroke="#d8b06a" stroke-width="1.5"/></svg>';
+function pintar(){
+  const h=hoy();
+  g.innerHTML=ORD.map((n,i)=>{
+    const c=COL[(i*3+n)%4],ok=abierto(n),visto=vistos.includes(n)&&!preview();
+    const es=(h.y===2026&&h.m===11&&h.d===n);
+    const cls=['box',SIZE[n]||'',ok?'':'locked',visto?'open':'',es?'today':''].join(' ');
+    const extra=n===24?lazo+'<span class="tag">El gran día</span>':(ok?'':'<span class="lk">cerrada</span>');
+    return `<button class="${cls}" data-n="${n}" style="--c:${c[0]};--nc:${c[1]}" aria-label="Día ${n}${ok?'':', aún cerrada'}"><span class="n">${n}</span>${extra}</button>`;
+  }).join('');
+  const nv=vistos.length;
+  document.getElementById('pie').textContent=preview()?'Modo vista previa':(nv?`Has abierto ${nv} de 24 cajitas`:'Toca la cajita de hoy para empezar');
+  document.getElementById('prev').hidden=!preview();
+}
+function aviso(t){toast.textContent=t;toast.classList.add('on');clearTimeout(aviso.k);aviso.k=setTimeout(()=>toast.classList.remove('on'),2600)}
+let ultimo=null;
+function abrir(n,btn){
+  const it=D.find(x=>x[0]===n);
+  const ft=document.getElementById('ft');if(it[4]){ft.hidden=false;ft.onerror=()=>{ft.hidden=true};ft.src='fotos/'+it[4]+'.jpg'}else{ft.hidden=true;ft.removeAttribute('src')}
+  document.getElementById('dd').textContent=n;
+  document.getElementById('tp').textContent=it[1];
+  document.getElementById('tt').textContent=it[2];
+  document.getElementById('tx').innerHTML=it[3].split('<br><br>').map(p=>`<p>${p}</p>`).join('');
+  veil.classList.add('on');ultimo=btn;document.getElementById('x').focus();
+  if(!preview()&&!vistos.includes(n)){vistos.push(n);try{localStorage.setItem('adv-vistos',JSON.stringify(vistos))}catch(e){}}
+}
+function cerrar(){veil.classList.remove('on');pintar();if(ultimo){const b=g.querySelector(`[data-n="${ultimo}"]`);b&&b.focus()}}
+g.addEventListener('click',e=>{
+  const b=e.target.closest('.box');if(!b)return;const n=+b.dataset.n;
+  if(abierto(n))abrir(n,n);
+  else{const f=faltan(n);aviso(f===1?'Paciencia: esta se abre mañana':`Paciencia: faltan ${f} días para esta`)}
+});
+document.getElementById('x').addEventListener('click',cerrar);
+veil.addEventListener('click',e=>{if(e.target===veil)cerrar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&veil.classList.contains('on'))cerrar()});
+window.addEventListener('hashchange',pintar);
+pintar();
+}
+</script>
+</body>
+</html>
