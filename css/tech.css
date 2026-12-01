@@ -53,3 +53,12 @@ p,li{font-size:1.0625rem}
 
 @media (prefers-reduced-motion:reduce){.service-card,.inv-card,.inv-more a{transition:none !important}}
 #investigacion .section-title-wrapper{margin-bottom:1.5rem !important}
+
+/* Tipografía de la portada: el nombre en Instrument Sans compacta, sin la serifa cursiva genérica */
+.hero h1{font-family:var(--font-family-sans) !important;font-weight:700 !important;letter-spacing:-.045em !important;line-height:.92 !important;
+  font-size:clamp(3.4rem,6.4vw,6rem) !important;margin-bottom:1.6rem !important}
+.hero-hola{display:block;font-size:.34em;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.72);margin-bottom:.45em}
+.hero-name{display:block;color:#fff}
+.hero-highlight{font-style:normal !important;color:#E08A4F !important}
+.hero-bg-name{font-family:var(--font-family-sans) !important;font-weight:700 !important;letter-spacing:-.05em !important;opacity:.03 !important}
+@media (min-width:901px){.hero-name{max-width:6.2em}}
