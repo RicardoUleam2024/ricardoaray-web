@@ -116,27 +116,27 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:28px}
 const FIRMA='Ricardo';
 const D=[
 [1,'Para ti','Dando gracias','Empiezo diciembre dando gracias a Dios por ti y por lo que hemos crecido juntos estos dos años.','7293'],
-[2,'Vale','Vale por un desayuno en la cama','Tú solo despiertas. Yo cocino, yo llevo la bandeja y yo lavo los platos.'],
+[2,'Vale','Vale por un desayuno en la cama','Tú solo despiertas. Yo cocino, yo llevo la bandeja y yo lavo los platos.','cafe'],
 [3,'Para ti','Lo que veo','Si hoy tienes un día pesado, acuérdate de que yo veo todo lo que haces y lo valoro, aunque no siempre te lo diga.','5C45'],
 [4,'Plan','Tu sueño, en papel','Esta noche escribimos juntos una meta tuya para 2027 y el primer paso para lograrla. Yo me anoto como tu ayudante.'],
-[5,'Vale','Vale por una carcajada','El día que lo canjees, me toca hacerte reír un rato. Válido sobre todo en días grises.'],
+[5,'Vale','Vale por una carcajada','El día que lo canjees, me toca hacerte reír un rato. Válido sobre todo en días grises.','noche'],
 [6,'Para ti','Te estoy escuchando','Hoy en la noche, celular guardado: cuéntame cómo te fue, con todos los detalles. No te interrumpo.'],
 [7,'Recuerdo','Aquel día','Mira esta foto. Ese día dijimos que sí delante de todos. Me gusta acordarme de cómo estábamos.','7299'],
 [8,'Canción','Nuestra canción','Pon la canción de nuestra boda. Si estoy cerca, ven a buscarme, que esta la bailamos.'],
 [9,'Para ti','Brindo por ti','Quiero celebrar cada logro tuyo, grande o pequeño. Hoy cuéntame uno de este año del que estés orgullosa, y lo celebramos con algo rico.','7263'],
-[10,'Plan','Hoy salimos','Atardecer frente al mar y luego algo rico, solo tú y yo. Ponte cómoda, que paso por ti.'],
+[10,'Plan','Hoy salimos','Atardecer frente al mar y luego algo rico, solo tú y yo. Ponte cómoda, que paso por ti.','resto'],
 [11,'Vale','Vale por un masaje','Veinte minutos, sin reloj de por medio, cuando tú me lo pidas.'],
 [12,'Para ti','Para guardar','Esta es para el día que discutamos: antes de seguir peleando, nos acordamos de todo lo que nos une y después hablamos con calma.'],
 [13,'Pregunta','Para el año que viene','Escríbeme tres cosas que quieras que hagamos juntos el próximo año. Las guardo y las vamos cumpliendo.'],
 [14,'Plan','Nuestro hogar en sus manos','Esta noche, antes de dormir, oramos juntos por nuestra casa y por todo lo que viene. Que Dios siga siendo quien nos guía.','7312'],
 [15,'Vale','Vale por tu comida favorita','Tú dices qué y dónde. Yo invito.','7311'],
 [16,'Para ti','Los detalles pequeños','Hoy me toca fijarme en lo pequeño: dime algo sencillo que te guste y lo apunto.'],
-[17,'Vale','Vale por una tarde libre','Una tarde entera para ti, sin tareas ni pendientes. Yo me encargo de todo lo de la casa.'],
+[17,'Vale','Vale por una tarde libre','Una tarde entera para ti, sin tareas ni pendientes. Yo me encargo de todo lo de la casa.','boutique'],
 [18,'Para ti','Mi amiga','Además de mi esposa, eres mi amiga: con quien converso, me río y hago planes.','7295'],
 [19,'Plan','Cine en casa','Esta noche: película que eliges tú, cobija, canguil y nada de celulares.'],
 [20,'Sueño','Un viaje contigo','Hay un lugar al que quiero ir contigo. Esta noche te digo cuál, y tú me dices el tuyo.'],
 [21,'Vale','Vale por un «tienes razón»','Úsalo en la próxima discusión que quieras. Sin peros ni letras pequeñas.'],
-[22,'Vale','Vale por un abrazo largo','Uno de esos que no se terminan rápido. Canjeable a cualquier hora del día.'],
+[22,'Vale','Vale por un abrazo largo','Uno de esos que no se terminan rápido. Canjeable a cualquier hora del día.','sushi'],
 [23,'Carta','Dos años después','Ya van dos años de casados. Gracias por tu paciencia, por acompañarme en lo bueno y en lo difícil, y por todo lo que hemos construido. Mañana es el último día.','7298'],
 [24,'El gran día','Te elegiría otra vez','Hace dos años te prometí amarte, honrarte y respetarte todos los días. Hoy lo renuevo: te volvería a elegir, y quiero seguir construyendo contigo un hogar con Dios en el centro.<br><br>Ahora busca debajo del árbol, que ahí te espera algo más.','7348']
 ];
@@ -186,6 +186,7 @@ veil.addEventListener('click',e=>{if(e.target===veil)cerrar()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&veil.classList.contains('on'))cerrar()});
 window.addEventListener('hashchange',pintar);
 pintar();
+window.addEventListener('load',()=>{const lst=D.filter(x=>x[4]).map(x=>'fotos/'+x[4]+'.jpg?v=3');let i=0;const sig=()=>{if(i>=lst.length)return;const im=new Image();im.decoding='async';im.onload=im.onerror=sig;im.src=lst[i++]};sig();sig();});
 }
 </script>
 </body>

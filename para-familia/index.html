@@ -189,6 +189,7 @@ veil.addEventListener('click',e=>{if(e.target===veil)cerrar()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&veil.classList.contains('on'))cerrar()});
 window.addEventListener('hashchange',pintar);
 pintar();
+window.addEventListener('load',()=>{const lst=D.filter(x=>x[5]).map(x=>'fotos/'+x[5]+'.jpg?v=5');let i=0;const sig=()=>{if(i>=lst.length)return;const im=new Image();im.decoding='async';im.onload=im.onerror=sig;im.src=lst[i++]};sig();sig();});
 }
 </script>
 </body>
